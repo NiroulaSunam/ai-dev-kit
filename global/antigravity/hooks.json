@@ -1,0 +1,39 @@
+{
+  "ai-dev-kit-guard-bash": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/guard-bash.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "ai-dev-kit-guard-secrets": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/guard-secrets.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "ai-dev-kit-stop-check": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/stop-check.py",
+        "timeout": 10
+      }
+    ]
+  }
+}

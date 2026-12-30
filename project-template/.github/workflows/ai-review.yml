@@ -1,0 +1,53 @@
+name: AI review
+
+# Runs when a PR leaves Draft (commit-and-pr opens Drafts), is opened as ready, or on demand.
+# Not on every push, so it doesn't drain credits.
+# Setup: repo Settings > Secrets and variables > Actions
+#   secrets:   GEMINI_API_KEY (Tier 2), DEEPSEEK_API_KEY (Tier 3 fallback, optional)
+#   variables: AI_REVIEW_MODEL (optional, default gemini-helium; set gemini-4-neon for deeper reviews)
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: PR number to review
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ai-review-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Skip drafts. Fork PRs get no secrets, so the script skips them too.
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/head', inputs.pr_number) || '' }}
+
+      - name: Find the base branch
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: echo "base=$(gh pr view "$PR" --json baseRefName -q .baseRefName)" >> "$GITHUB_OUTPUT"
+
+      - name: Review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          BASE_REF: ${{ steps.pr.outputs.base }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
+        run: bash .github/scripts/ai-review.sh

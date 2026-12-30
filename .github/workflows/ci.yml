@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Hook tests
+        run: python3 -I tests/test_hooks.py
+
+      - name: Installer tests
+        run: bash tests/test_install.sh
+
+      - name: AI review script tests
+        run: bash tests/test_ai_review.sh

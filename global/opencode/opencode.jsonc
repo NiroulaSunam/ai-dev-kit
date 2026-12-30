@@ -1,0 +1,88 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Tier 2: Google API credits ($10/month, expire). Switch to Tier 3 with: oc-ds (or -m deepseek/deepseek-flash).
+  "model": "google/gemini-4-neon",
+  "small_model": "google/gemini-helium",
+
+  // Model entries so new models work before OpenCode's catalog lists them.
+  // OpenCode still caps output at 32000 unless OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX is set (providers.sh sets 65536).
+  "provider": {
+    "google": {
+      "models": {
+        "gemini-4-neon": { "name": "Gemini 4 Neon", "limit": { "context": 1000000, "output": 65536 } },
+        "gemini-helium": { "name": "Gemini Helium", "limit": { "context": 1000000, "output": 65536 } }
+      }
+    },
+    "deepseek": {
+      "models": {
+        "deepseek-flash": { "name": "DeepSeek V4.1 Flash", "limit": { "context": 1000000, "output": 65536 } }
+      }
+    }
+  },
+
+  // V1 "permission" format: accepted by OpenCode V1 and (as legacy) V2. Last matching pattern wins.
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*.env.sample": "allow",
+      "*credentials*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "*.p12": "deny",
+      "*.pfx": "deny",
+      "*id_rsa*": "deny",
+      "*id_ed25519*": "deny",
+      "*.ssh/*": "deny",
+      "*.npmrc": "deny",
+      "*.netrc": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*.env.sample": "allow",
+      "*.pem": "deny",
+      "*.key": "deny"
+    },
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "npm test*": "allow",
+      "npm run lint*": "allow",
+      "npm run typecheck*": "allow",
+      "npm run build*": "allow",
+      "npm run verify*": "allow",
+      "pnpm lint*": "allow",
+      "pnpm test*": "allow",
+      "pnpm typecheck*": "allow",
+      "pnpm build*": "allow",
+      "pnpm verify*": "allow",
+      "pytest*": "allow",
+      "rm -rf*": "deny",
+      "rm -fr*": "deny",
+      "rm -r *": "deny",
+      "git clean -fd*": "deny",
+      "git push --force*": "deny",
+      "git push -f*": "deny",
+      "git reset --hard*": "deny",
+      "*--no-verify*": "deny",
+      "*prisma migrate reset*": "deny",
+      "*supabase db reset*": "deny",
+      "*chmod 777*": "deny",
+      "*chmod -R 777*": "deny",
+      "*curl*|*sh*": "deny",
+      "*wget*|*sh*": "deny",
+      "*cat *.env*": "deny",
+      "*head *.env*": "deny",
+      "*tail *.env*": "deny",
+      "*grep *.env*": "deny"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ai-dev-kit",
+  "displayName": "ai-dev-kit",
+  "version": "1.1.0",
+  "description": "Global rules, skills, hooks, and subagents for Antigravity and OpenCode."
+}

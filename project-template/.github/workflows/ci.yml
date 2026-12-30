@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use pnpm if the repo has a pnpm lockfile
+        if: ${{ hashFiles('pnpm-lock.yaml') != '' }}
+        run: npm install -g pnpm
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('pnpm-lock.yaml') != '' && 'pnpm' || 'npm' }}
+
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else npm ci; fi
+
+      - name: Prisma client (only if the project uses Prisma)
+        if: ${{ hashFiles('prisma/schema.prisma') != '' }}
+        run: npx prisma generate
+
+      - name: Lint
+        run: |
+          if [ -f pnpm-lock.yaml ]; then pnpm run --if-present lint; else npm run --if-present lint; fi
+
+      - name: Typecheck
+        run: |
+          if [ -f tsconfig.json ]; then npx tsc --noEmit; else echo "no tsconfig, skipping"; fi
+
+      - name: Test
+        run: |
+          if [ -f pnpm-lock.yaml ]; then pnpm run --if-present test; else npm run --if-present test; fi
+
+      - name: Build
+        run: |
+          if [ -f pnpm-lock.yaml ]; then pnpm run --if-present build; else npm run --if-present build; fi
+        env:
+          # Build-time placeholders only. Real secrets never belong in this file.
+          NEXT_PUBLIC_SUPABASE_URL: https://example.invalid
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder
+          DATABASE_URL: postgresql://user:pass@localhost:5432/db
