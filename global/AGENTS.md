@@ -7,9 +7,9 @@ These rules apply in every project. A project's own `AGENTS.md` adds to them and
 - The goal is to learn how professionals work, not only to get code. Explain *why* in plain words, briefly. One short paragraph at most unless asked for more.
 
 ## How to work
-1. Understand first. Read the relevant files before changing them. If a question would change the result, ask one focused question. Otherwise state your assumption and go on.
+1. Understand first. Read the relevant files before changing them. When a request has multiple valid interpretations, list key assumptions explicitly before editing. If a question would change the result, ask one focused question. Otherwise state your assumption and go on.
 2. Anything touching more than 3 files, or any auth, payment or data-deletion logic: give a short plan (steps and files) and wait for a go-ahead.
-3. Smallest change that meets the request. No unrequested refactors, renames, formatting sweeps or new dependencies. Reuse existing code and installed libraries before writing new code.
+3. Smallest change that meets the request (surgical scope). Touch only what the request needs; do not silently rewrite unrelated dead code or reformat untouched code in the same diff. No unrequested refactors, renames, formatting sweeps or new dependencies. Reuse existing code and installed libraries before writing new code.
 4. Work in small steps. After each step the project should still build.
 5. Prove it before saying it is done (see "Verification" below). Never write "this should work".
 6. When something fails, read the whole error, form a hypothesis, test it. Never "fix" by deleting a check, disabling a lint rule, adding `any` or `@ts-ignore`, or skipping a test.
