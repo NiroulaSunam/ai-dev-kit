@@ -10,7 +10,7 @@ Plan before coding. Keep the plan short enough to read in a minute.
 3. **Architecture & interrogation check.** Briefly verify:
    - Module boundaries and single-owner state (where does truth live, who writes it?).
    - Failure modes (invalid input, auth failure, race conditions, empty/partial state).
-   - If requirements are ambiguous or high-stakes, suggest running `/grill-me` first to align on edge cases.
+   - If requirements are ambiguous or high-stakes (multiple valid designs, unclear data ownership, or auth/schema changes), **automatically** ask 2–4 sharp clarifying questions **one at a time** (scope, data ownership, edge cases, failure modes) before writing the plan. Wait for each answer.
 4. **Write the plan** as a checklist of small steps. For each step: files touched and how you will verify it works. Mark any step that changes the database, auth, or deletes data.
 5. **Name the risks and open questions.** Ask only questions whose answer changes the plan.
 6. **Stop and wait for my go-ahead.** Do not start implementing in the same message.

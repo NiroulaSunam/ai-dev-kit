@@ -8,7 +8,7 @@ Never say "done" without evidence run **after the last edit**.
 1. **Find the real commands.** If the project has a `verify` script (`pnpm verify`, `npm run verify` or `./scripts/verify.sh`) or a "Verify" section in `FEATURE-MAP.md`, run that first. Otherwise read `package.json` scripts (and the project `AGENTS.md`). Typical: `lint`, `typecheck` or `npx tsc --noEmit`, `test`, `build`. Use the package manager the lockfile shows (`pnpm-lock.yaml` means pnpm, `package-lock.json` means npm). Do not invent scripts.
 2. **Run them in this order**, cheapest first: typecheck, lint, tests, build. Stop at the first failure and fix the cause (see `debug-error`), then start the list again.
 3. **Empirical runtime proof (not build-only).** Exercise the actual change:
-   - UI flow: test it with Chrome DevTools / Playwright / browser subagent (and note console/network errors).
+   - UI flow (browser QA): test it with Chrome DevTools / Playwright / browser subagent — check (a) happy path, (b) one error or empty state, (c) console and failed network requests, and (d) mobile viewport width. Turn any bug found into a regression test.
    - API route / server action: run a real HTTP request or integration test covering the happy path and one failure case.
    - Fault/network/DB change: run the targeted fault or query check (e.g. `faults.sh` or test DB query).
    - If you cannot run it live, say so explicitly under **Not verified** and give the exact command/steps.

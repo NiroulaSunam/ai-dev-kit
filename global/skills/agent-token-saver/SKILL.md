@@ -24,7 +24,12 @@ Plain rules, no tools to install. Every token you read is paid from a quota wind
 - Subagents return conclusions and `path:line` references, not pasted code.
 
 ## Long sessions & resume/recall
-- Past ~60% of the context, or on switching to an unrelated task: write a 5-line handoff (goal, done, next step, key files, open questions), then start a fresh session from it. A long thread costs more on every message.
+- Past ~60% of the context, or on switching to an unrelated task: write this exact 5-line handoff, then start a fresh session from it. A long thread costs more on every message:
+  - **Goal:** <one sentence>
+  - **Done:** <completed work + commit/branch if any>
+  - **Next step:** <exact next action>
+  - **Key files:** <paths to read first>
+  - **Open risks/decisions:** <blockers or assumptions to carry forward>
 - **Resuming multi-day work (recall):** run `git status -sb && git diff --stat && git log --oneline -5` and read `FEATURE-MAP.md` (if present) before asking what was happening or re-reading whole files.
 - Don't re-read a file you already read this session unless it changed.
 

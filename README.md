@@ -9,7 +9,7 @@ This is the live kit I daily-drive and evolve as I work. Fork it and tweak `glob
 | Folder / File | What it is |
 | --- | --- |
 | `global/AGENTS.md` | Personal rulebook loaded across every project |
-| `global/skills/` | Fourteen concise, reusable `SKILL.md` workflows (indexed in [SKILLS-CHEATSHEET.md](./SKILLS-CHEATSHEET.md)) |
+| `global/skills/` | Sixteen concise, reusable `SKILL.md` workflows (indexed in [SKILLS-CHEATSHEET.md](./SKILLS-CHEATSHEET.md)) |
 | `global/antigravity/` | Native Antigravity plugin manifest, `hooks.json`, and `explorer` / `reviewer` agents |
 | `global/opencode/` | OpenCode config (Tier 2 Gemini / Tier 3 DeepSeek) and OpenCode-format agents |
 | `global/hooks/` | Three tested Antigravity lifecycle hooks (`guard-bash.py`, `guard-secrets.py`, `stop-check.py`) |

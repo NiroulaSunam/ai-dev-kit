@@ -13,3 +13,10 @@ Review only. Do not edit files, push, comment on the PR or approve anything.
 6. **Decision line:** ready, ready after fixes, or not ready, with the single most important reason.
 
 Posting review comments is my decision. Offer the text; do not post it. For auth, payment, migration or other risky diffs, use `multi-eye-review` instead.
+
+## Receiving review feedback
+When I paste PR, teammate, or AI review comments:
+1. Verify each claim against the real code before agreeing or editing.
+2. Sort into real bugs/risks vs. style nitpicks vs. wrong or over-engineered suggestions.
+3. Push back briefly (with `path:line` evidence) on suggestions that are inaccurate or out of scope.
+4. Fix only confirmed issues, smallest diff, then run `verify`.
