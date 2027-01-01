@@ -1,4 +1,4 @@
-# ai-dev-kit
+# suestack
 
 A compact, tested AI-coding setup for **Antigravity** and **OpenCode** (Gemini + DeepSeek). One source of truth in plain files, portable across laptops, with deterministic Python guard hooks that fail safe.
 
